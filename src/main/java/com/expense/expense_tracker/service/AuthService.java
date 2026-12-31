@@ -1,10 +1,14 @@
 package com.expense.expense_tracker.service;
 
+import com.expense.expense_tracker.dto.LoginRequest;
+import com.expense.expense_tracker.dto.TokenResponse;
 import com.expense.expense_tracker.dto.UserRegisterRequest;
 import com.expense.expense_tracker.dto.UserResponse;
 import com.expense.expense_tracker.entity.User;
 import com.expense.expense_tracker.exception.DuplicateResourceException;
+import com.expense.expense_tracker.exception.InvalidCredentialsException;
 import com.expense.expense_tracker.repository.UserRepository;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +23,13 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final TokenService tokenService;
+    private String fakePasswordHash;
+
+    @PostConstruct
+    void init() {
+        fakePasswordHash = passwordEncoder.encode("dummy-password");
+    }
 
     @Transactional
     public UserResponse register(UserRegisterRequest request) {
@@ -40,4 +51,20 @@ public class AuthService {
             throw new DuplicateResourceException("Email is already registered");
         }
     }
+
+    public TokenResponse login(LoginRequest request) {
+
+        User user = userRepository
+                .findByEmail(request.email().toLowerCase(Locale.ROOT))
+                .orElse(null);
+
+        String hash = user != null ? user.getPasswordHash() : fakePasswordHash;
+
+        if (!passwordEncoder.matches(request.password(), hash) || user == null) {
+            throw new InvalidCredentialsException();
+        }
+        return new TokenResponse(tokenService.createToken(user.getId()));
+    }
+
+
 }

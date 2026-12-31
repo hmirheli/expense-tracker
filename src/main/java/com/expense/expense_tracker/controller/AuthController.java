@@ -1,5 +1,7 @@
 package com.expense.expense_tracker.controller;
 
+import com.expense.expense_tracker.dto.LoginRequest;
+import com.expense.expense_tracker.dto.TokenResponse;
 import com.expense.expense_tracker.dto.UserRegisterRequest;
 import com.expense.expense_tracker.dto.UserResponse;
 import com.expense.expense_tracker.service.AuthService;
@@ -20,6 +22,11 @@ public class AuthController {
     @PostMapping("/register")
     public UserResponse register(@Valid @RequestBody UserRegisterRequest request) {
         return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public TokenResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 
 }
