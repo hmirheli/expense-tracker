@@ -1,9 +1,9 @@
 package com.expense.expense_tracker.controller;
 
-import com.expense.expense_tracker.dto.LoginRequest;
-import com.expense.expense_tracker.dto.TokenResponse;
-import com.expense.expense_tracker.dto.UserRegisterRequest;
-import com.expense.expense_tracker.dto.UserResponse;
+import com.expense.expense_tracker.dto.request.LoginRequest;
+import com.expense.expense_tracker.dto.request.UserRegisterRequest;
+import com.expense.expense_tracker.dto.response.TokenResponse;
+import com.expense.expense_tracker.dto.response.UserResponse;
 import com.expense.expense_tracker.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +28,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public TokenResponse login(@Valid @RequestBody LoginRequest request) {
-        return authService.login(request);
+    public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }
