@@ -1,4 +1,4 @@
-package com.expense.expense_tracker.dto;
+package com.expense.expense_tracker.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

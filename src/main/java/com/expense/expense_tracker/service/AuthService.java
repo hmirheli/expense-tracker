@@ -1,9 +1,9 @@
 package com.expense.expense_tracker.service;
 
-import com.expense.expense_tracker.dto.LoginRequest;
-import com.expense.expense_tracker.dto.TokenResponse;
-import com.expense.expense_tracker.dto.UserRegisterRequest;
-import com.expense.expense_tracker.dto.UserResponse;
+import com.expense.expense_tracker.dto.request.LoginRequest;
+import com.expense.expense_tracker.dto.response.TokenResponse;
+import com.expense.expense_tracker.dto.request.UserRegisterRequest;
+import com.expense.expense_tracker.dto.response.UserResponse;
 import com.expense.expense_tracker.entity.User;
 import com.expense.expense_tracker.exception.DuplicateResourceException;
 import com.expense.expense_tracker.exception.InvalidCredentialsException;
