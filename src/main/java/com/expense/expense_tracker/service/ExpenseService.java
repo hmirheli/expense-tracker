@@ -35,7 +35,6 @@ public class ExpenseService {
         return toExpenseResponse(findExpenseByIdAndUserId(userId, expenseId));
     }
 
-    @Transactional
     public CreatedExpenseResponse createExpense(Long userId, String key, ExpenseRequest request) {
         Optional<Expense> existing = expenseRepository.findByUserIdAndIdempotencyKey(userId, key);
         if (existing.isPresent()) {
