@@ -23,6 +23,6 @@ public class Category {
 
     public Category(Long userId, String name) {
         this.userId = userId;
-        this.name = name;
+        this.name = name.strip();
     }
 }
