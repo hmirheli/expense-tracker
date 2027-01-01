@@ -1,9 +1,11 @@
 package com.expense.expense_tracker.entity;
 
 import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
 import java.time.YearMonth;
 
+@Converter
 public class YearMonthConverter implements AttributeConverter<YearMonth, String> {
 
 
