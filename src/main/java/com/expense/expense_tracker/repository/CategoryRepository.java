@@ -9,6 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
+
     List<Category> findByUserIdOrderByName(Long userId);
 
     Optional<Category> findByIdAndUserId(Long id, Long userId);

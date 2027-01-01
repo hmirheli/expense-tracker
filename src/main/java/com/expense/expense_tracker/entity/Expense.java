@@ -48,4 +48,11 @@ public class Expense {
         this.spentAt = spentAt;
         this.idempotencyKey = idempotencyKey;
     }
+
+    public void changeDetails(Long categoryId,BigDecimal amount, String description, LocalDate spentAt) {
+        this.categoryId = categoryId;
+        this.amount = amount;
+        this.description = description;
+        this.spentAt = spentAt;
+    }
 }
